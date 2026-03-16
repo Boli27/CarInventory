@@ -1,0 +1,39 @@
+# Build
+bin/
+obj/
+
+# User files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio
+.vs/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+
+# Secrets
+appsettings.Development.json
+
+# Rider
+.idea/
+
+# VSCode
+.vscode/
+
+# Nuget
+*.nupkg
+packages/
+
+# Database
+*.mdf
+*.ldf
