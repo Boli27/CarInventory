@@ -1,7 +1,9 @@
-﻿namespace CarInventory.Application.DTOs;
+﻿namespace CarInventory.Application.DTOs.Car;
 
-public class CreateCarDto
+public class CarDto
 {
+    public Guid Id { get; set; }
+
     public string Model { get; set; } = null!;
 
     public int Year { get; set; }
@@ -14,5 +16,5 @@ public class CreateCarDto
 
     public string FuelType { get; set; } = null!;
 
-    public Guid BrandId { get; set; }
+    public string BrandName { get; set; } = null!;
 }

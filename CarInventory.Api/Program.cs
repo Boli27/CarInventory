@@ -1,5 +1,12 @@
+﻿using CarInventory.Application.Interfaces;
+using CarInventory.Application.Services;
 using CarInventory.Infrastructure.Data;
+using CarInventory.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
+
+using DotNetEnv;
+
+Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,15 +17,17 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Context
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
-
-// Conecction String .env
 var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION");
 
+// Context
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString));
+
+builder.Services.AddScoped<ICarRepository, CarRepository>();
+builder.Services.AddScoped<CarService>();
+
+builder.Services.AddScoped<IBrandRepository, BrandRepository>();
+builder.Services.AddScoped<BrandService>();
 
 var app = builder.Build();
 
@@ -28,6 +37,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
 
 app.UseHttpsRedirection();
 
